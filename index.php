@@ -2,21 +2,19 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/src/Ticket.php';
-require_once __DIR__ . '/src/Utilisateur.php';
-
+require_once __DIR__ . '/src/autoload.php';
 echo "=== Projet Helpdesk - Scenario de demonstration ===\n\n";
 
 // Un collaborateur signale des problemes
-$collaborateur = new Utilisateur(1, 'Martin', 'Alice', 'alice.martin@example.test');
-$collaborateur->display();
+$creator = new Client(1, 'Alice Martin', 'alice.martin@example.test');
+$creator->display();
 echo "\n";
 
 // 1. Creation de trois tickets
 $tickets = [
-    new Ticket(1, 'Ordinateur ne demarre plus', "Le PC reste sur un ecran noir au demarrage.", 'haute', 'ouvert'),
-    new Ticket(2, 'Probleme de connexion Wi-Fi', 'Le Wi-Fi se deconnecte toutes les 5 minutes.', 'normale', 'ouvert'),
-    new Ticket(3, 'Acces a la messagerie impossible', 'Le mot de passe est refuse par le serveur.', 'critique', 'ouvert'),
+    new Ticket(1, 'Ordinateur ne demarre plus', "Le PC reste sur un ecran noir au demarrage.", $creator, 'haute', 'ouvert'),
+    new Ticket(2, 'Probleme de connexion Wi-Fi', 'Le Wi-Fi se deconnecte toutes les 5 minutes.', $creator, 'normale', 'ouvert'),
+    new Ticket(3, 'Acces a la messagerie impossible', 'Le mot de passe est refuse par le serveur.', $creator, 'critique', 'ouvert'),
 ];
 
 // 2. Affichage initial

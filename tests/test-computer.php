@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/bootstrap.php';
-require_once __DIR__ . '/../src/Computer.php';
 
 echo "=== Tests Computer (C1) ===\n";
 

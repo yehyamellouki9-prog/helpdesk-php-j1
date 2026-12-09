@@ -1,4 +1,4 @@
-# Helpdesk – Jour 1
+# Helpdesk – Jours 1 et 2
 
 Première brique du projet Helpdesk (IPSSI – POO avec PHP) : modélisation objet de tickets informatiques et de leurs utilisateurs.
 
@@ -10,7 +10,10 @@ Première brique du projet Helpdesk (IPSSI – POO avec PHP) : modélisation obj
 ## Exécution
 
 ```bash
-php index.php          # scénario de démonstration (3 tickets)
+php index.php                       # scenario du Jour 1
+php examples/demo_relations.php     # Jour 2, activite 1
+php examples/demo_inheritance.php   # Jour 2, activite 2
+php examples/demo_polymorphism.php  # Jour 2, activite 3 + defis
 ./run-tests.sh         # contrôle de syntaxe + tous les tests
 php tests/test-ticket.php   # un test isolé
 ```
@@ -19,18 +22,21 @@ php tests/test-ticket.php   # un test isolé
 
 ```
 helpdesk/
-├── index.php              Scénario complet
-├── run-tests.sh           Lance syntaxe + tests
+├── index.php                  Scenario du Jour 1 (mis a jour)
+├── run-tests.sh               Syntaxe + tous les tests
 ├── src/
-│   ├── Ticket.php         Ticket encapsulé et validé
-│   ├── Utilisateur.php    Collaborateur
-│   ├── Computer.php       (C1) types et DateTimeImmutable
-│   ├── HelpdeskConfig.php (C2) constantes de classe
-│   └── EmailValidator.php (C3) méthode statique
-├── tests/                 Scripts de test (T01–T10, C1–C4)
-└── docs/
-    ├── modelisation.md    Objets, règles métier, diagramme de classes
-    └── bilan-j1.md        Réponses aux questions de recul
+│   ├── autoload.php           Chargement automatique des classes
+│   ├── functions.php          displayNotification(), assignResource()
+│   ├── Entity/                Ticket, User (abstraite), Client, Technician,
+│   │                          Comment, TicketEvent, TicketHistory, Computer
+│   ├── Contract/              NotifiableInterface, AssignableInterface,
+│   │                          NotificationChannelInterface
+│   ├── Service/               NotificationService, canaux e-mail / interne,
+│   │                          TicketReferenceGenerator (final), ReferenceFormatter
+│   └── Support/               HelpdeskConfig, EmailValidator, TicketPriority
+├── examples/                  demo_relations / inheritance / polymorphism
+├── tests/                     Tests Jour 1 (test-*.php) et Jour 2 (*Test.php)
+└── docs/                      modelisation, relations-objets, bilans J1 et J2
 ```
 
 ## Fonctionnalités
@@ -43,7 +49,20 @@ helpdesk/
 - Défi A3 : identifiant `readonly`
 - Exercices complémentaires C1 à C4
 
-## Difficultés rencontrées
+## Jour 2 – ce qui a ete ajoute
+
+- **Relations** : un ticket connait son createur (`User`), son technicien (`?Technician`) et ses commentaires (composition).
+- **Heritage** : `User` abstraite, `Client` et `Technician` (specialite) avec `parent::__construct()`.
+- **Interfaces** : `NotifiableInterface` (Ticket, Comment) et `displayNotification()` polymorphe.
+- **Classes finales** : `TicketReferenceGenerator` (`TICKET-00015`) et `ReferenceFormatter::format()`.
+- **`TicketPriority`** : constantes et methodes statiques (`getAll()`, `isValid()`).
+- **Defi 1** historique du ticket, **defi 2** canaux de notification, **defi 3** `AssignableInterface`.
+- Le constructeur de `Ticket` exige maintenant un createur : `new Ticket($id, $titre, $description, $createur, $priorite, $etat)`.
+- `Utilisateur` du Jour 1 est devenue `User` (renommee avec `git mv`) : le nom complet est un seul champ `name`.
+- `TicketPriority` (anglais) est independante des priorites francaises du `Ticket` (Jour 1), conformement au sujet.
+
+## Difficultes rencontrees
 
 - Le sujet utilise des états en français (`ferme`) : les constantes `Ticket::PRIORITIES` et `Ticket::STATUSES` centralisent les valeurs autorisées.
 - Le constructeur réutilise `changeTitle()` / `changePriority()` pour ne pas dupliquer la validation.
+- `assignTo(Technician)` entrait en conflit avec `AssignableInterface::assignTo(User)` : la signature suit l'interface et le type est verifie a l'execution.

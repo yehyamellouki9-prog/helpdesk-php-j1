@@ -3,13 +3,12 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/bootstrap.php';
-require_once __DIR__ . '/../src/Ticket.php';
 
 echo "=== Tests Ticket (T01 a T09) ===\n";
 
 // T01 / T02 : instanciation et independance
-$t1 = new Ticket(1, 'Ordinateur ne demarre plus', 'Ecran noir au demarrage.', 'haute', 'ouvert');
-$t2 = new Ticket(2, "Impossible d'acceder a la messagerie", 'Erreur de connexion.', 'critique', 'ouvert');
+$t1 = new Ticket(1, 'Ordinateur ne demarre plus', 'Ecran noir au demarrage.', $creator, 'haute', 'ouvert');
+$t2 = new Ticket(2, "Impossible d'acceder a la messagerie", 'Erreur de connexion.', $creator, 'critique', 'ouvert');
 check('T01 Un ticket est instancie sans erreur', $t1 instanceof Ticket);
 check('T02 Les identifiants sont differents', $t1->getId() !== $t2->getId());
 check('T02 Les titres sont differents', $t1->getTitle() !== $t2->getTitle());

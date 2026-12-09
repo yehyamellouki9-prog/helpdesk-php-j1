@@ -2,11 +2,16 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/../src/autoload.php';
+
 /**
  * Petit utilitaire de test partagé : affiche OK / ECHEC et
  * termine avec un code de sortie non nul en cas d'échec.
  */
 $GLOBALS['failures'] = 0;
+
+/** Client de test reutilise par les tests qui ont besoin d'un createur de ticket. */
+$creator = new Client(1, 'Alice Martin', 'alice@example.test');
 
 function check(string $label, bool $condition): void
 {

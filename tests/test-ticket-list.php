@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/bootstrap.php';
-require_once __DIR__ . '/../src/Ticket.php';
 
 echo "=== Collection de tickets (C4) ===\n";
 
@@ -35,10 +34,10 @@ function printReport(array $tickets): void
 }
 
 $tickets = [
-    new Ticket(1, 'Serveur de fichiers inaccessible', 'Plus de partage reseau.', 'critique'),
-    new Ticket(2, 'Souris defectueuse', 'Le clic gauche ne repond plus.', 'basse'),
-    new Ticket(3, 'Messagerie bloquee', 'Impossible d\'envoyer des mails.', 'critique'),
-    new Ticket(4, 'Installation de logiciel', 'Demande d\'installation de VS Code.', 'normale'),
+    new Ticket(1, 'Serveur de fichiers inaccessible', 'Plus de partage reseau.', $creator, 'critique'),
+    new Ticket(2, 'Souris defectueuse', 'Le clic gauche ne repond plus.', $creator, 'basse'),
+    new Ticket(3, 'Messagerie bloquee', 'Impossible d\'envoyer des mails.', $creator, 'critique'),
+    new Ticket(4, 'Installation de logiciel', 'Demande d\'installation de VS Code.', $creator, 'normale'),
 ];
 
 printReport($tickets);

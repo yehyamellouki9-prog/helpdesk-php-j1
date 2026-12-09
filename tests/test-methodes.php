@@ -3,12 +3,11 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/bootstrap.php';
-require_once __DIR__ . '/../src/Ticket.php';
 
 // Activité 3 : scénario « Problème imprimante »
 echo "=== Scenario Activite 3 ===\n";
 
-$ticket = new Ticket(10, 'Probleme imprimante', "L'imprimante du 2e etage ne repond plus.", 'normale', 'ouvert');
+$ticket = new Ticket(10, 'Probleme imprimante', "L'imprimante du 2e etage ne repond plus.", $creator, 'normale', 'ouvert');
 
 echo "\n-- Avant --\n";
 $ticket->display();
